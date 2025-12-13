@@ -20,10 +20,13 @@ public class GameManager : MonoBehaviour
     private bool isPaused;
     private bool isGameOver;
     private int score = 0;
+    private float timer = 0;
     private AudioManager audioManager;
     private Transform explosionParticleTransform;
 
     public static GameManager Instance { get; private set; }
+
+    private const float aSecond = 1f;
 
     private void Awake()
     {
@@ -48,6 +51,18 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         UpdateScoreText(score);
+    }
+
+    private void Update()
+    {
+        timer += Time.deltaTime;
+
+        if(timer >= aSecond)
+        {
+            timer = 0;
+            // Add a point per second in game
+            UpdateScore(1);
+        }
     }
 
     private void OnDisable()
